@@ -1,8 +1,8 @@
-⚡ VIOLET//ARC
+⚡ VIOLET
 
 A cinematic hand-tracking web experience where purple electricity forms between your fingers in real time.
 
-Built using MediaPipe Hands, OpenCV.js, and procedural lightning effects, VIOLET//ARC transforms simple finger gestures into a reactive sci-fi energy simulation.
+Built using MediaPipe Hands, OpenCV.js, and procedural lightning effects, VIOLET transforms simple finger gestures into a reactive sci-fi energy simulation.
 
 ✨ Features
 🖐️ Real-time finger tracking using MediaPipe Hands
@@ -48,11 +48,11 @@ Canvas API
 
 Clone the repository:
 
-git clone https://github.com/yourusername/violet.git
+git clone https://github.com/khushihk2007-dot/violet
 
 Open the project:
 
-cd violet-arc
+cd violet
 
 Run locally using a live server.
 
@@ -70,7 +70,7 @@ Fast movement	Increased spark intensity
 Hold connection	Stable glowing energy
 🎨 Visual Design
 
-VIOLET//ARC uses:
+VIOLET uses:
 
 deep black backgrounds,
 soft violet glow,
