@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>VIOLET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- MediaPipe Hands & Camera Utils -->
+  <script src="mediapipe/hands.js" defer></script>
+  <script src="mediapipe/camera_utils.js" defer></script>
+
+  <!-- OpenCV.js Setup -->
+  <script>
+    // Module is required by OpenCV.js to detect when runtime is initialized
+    var Module = {
+      onRuntimeInitialized: function() {
+        console.log("OpenCV.js successfully initialized.");
+        if (window.onOpenCvLoaded) {
+          window.onOpenCvLoaded();
+        }
+      }
+    };
+  </script>
+  <script src="opencv/opencv.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Background Fog (CSS gradient + animation) -->
+  <div class="ambient-fog"></div>
+  <div class="scanlines"></div>
+
+  <!-- Main Display Canvas -->
+  <canvas id="displayCanvas"></canvas>
+
+  <!-- Hidden Video Element for Webcam -->
+  <video id="webcamVideo" autoplay playsinline muted></video>
+
+  <!-- Interactive HUD / UI Overlay -->
+  <header class="hud-header">
+    <div class="hud-title-container">
+      <div class="hud-tag">PROJECT VIOLET</div>
+      <h1 class="hud-title">VIOLET</h1>
+      <p class="hud-subtitle">Procedural Bio-Electrical Tracking System</p>
+    </div>
+    <div class="hud-status" id="systemStatus">
+      <span class="status-dot pulsing"></span>
+      <span class="status-text">INITIALIZING CORE...</span>
+    </div>
+  </header>
+
+  <!-- Glassmorphic Control Panel -->
+  <section class="hud-controls">
+    <div class="control-group">
+      <div class="control-header">
+        <label for="sensitivitySlider">FIELD SENSITIVITY</label>
+        <span class="control-value" id="sensitivityVal">120px</span>
+      </div>
+      <input type="range" id="sensitivitySlider" min="50" max="250" value="120" class="hud-slider">
+    </div>
+
+    <div class="control-group">
+      <div class="control-header">
+        <label for="glowSlider">GLOW INTENSITY</label>
+        <span class="control-value" id="glowVal">1.0</span>
+      </div>
+      <input type="range" id="glowSlider" min="0.2" max="2.0" step="0.1" value="1.0" class="hud-slider">
+    </div>
+
+    <div class="control-group">
+      <div class="control-header">
+        <label for="cameraOpacitySlider">SCANNER TINT</label>
+        <span class="control-value" id="cameraOpacityVal">100%</span>
+      </div>
+      <input type="range" id="cameraOpacitySlider" min="0" max="100" value="100" class="hud-slider">
+    </div>
+  </section>
+
+  <!-- Ambient Floating Instructions -->
+  <div class="interaction-tip" id="interactionTip">
+    Bring your fingertips close together to generate electricity.
+  </div>
+
+  <!-- Glassmorphic Loading Screen Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-card">
+      <div class="loading-energy-container">
+        <div class="loading-energy-circle"></div>
+        <div class="loading-energy-sparkles"></div>
+      </div>
+      <h2 class="loading-title">HARNESSING ENERGY</h2>
+      <p class="loading-step" id="loadingStep1">Loading MediaPipe Models... <span class="step-status">Pending</span></p>
+      <p class="loading-step" id="loadingStep2">Loading OpenCV.js Core... <span class="step-status">Pending</span></p>
+      <p class="loading-step" id="loadingStep3">Initializing Webcam Stream... <span class="step-status">Pending</span></p>
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loadingBar"></div>
+      </div>
+      <button id="startBtn" class="start-btn" style="display: none;">INITIALIZE FIELD</button>
+    </div>
+  </div>
+
+  <!-- Main Application Script -->
+  <script src="app.js" defer></script>
+</body>
+</html>
